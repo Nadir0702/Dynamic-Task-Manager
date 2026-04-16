@@ -1,0 +1,31 @@
+/* Minimal styles for TaskItem: row layout with title left and delete button right */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #222;
+}
+
+.task-actions {
+  margin-left: 1rem;
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: #b00;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #fff6f6;
+}
