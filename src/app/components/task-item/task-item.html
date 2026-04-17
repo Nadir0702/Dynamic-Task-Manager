@@ -1,12 +1,12 @@
 <div class="task-item">
   <div class="task-content">
     <h3 class="task-title">
-      {{ task?.title || 'Untitled task' }}
-      <span class="task-completed">{{ task?.completed ? ' (completed)' : '' }}</span>
+      {{ task.title }}
+      <span class="task-completed">{{ task.completed ? ' (completed)' : '' }}</span>
     </h3>
   </div>
 
   <div class="task-actions">
-    <button type="button" class="btn-delete">Delete</button>
+    <button type="button" class="btn-delete" (click)="onDelete()">Delete</button>
   </div>
 </div>

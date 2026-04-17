@@ -2,13 +2,27 @@
   <h1 class="page-title">Task Manager</h1>
 
   <section class="tasks-placeholder" aria-label="Tasks will appear here">
+    <!-- Add-task UI (bound to newTaskTitle) -->
+    <div class="add-task">
+      <input
+        type="text"
+        placeholder="New task"
+        [(ngModel)]="newTaskTitle"
+        (keydown.enter)="onAddTask()"
+        class="add-input"
+      />
+      <button type="button" class="btn-add" (click)="onAddTask()" [disabled]="!newTaskTitle.trim()">
+        Add
+      </button>
+    </div>
+
     @if (isLoading) {
       <p class="placeholder-text">Loading...</p>
     } @else {
       <ul class="task-list">
         @for (task of tasks; track task.id) {
           <li class="task-row">
-            <app-task-item [task]="task"></app-task-item>
+            <app-task-item [task]="task" (deleteTask)="onDeleteTask($event)"></app-task-item>
           </li>
         } @empty {
           <li class="task-row placeholder-text">
