@@ -7,20 +7,26 @@
       <input
         type="text"
         placeholder="New task"
-        [(ngModel)]="newTaskTitle"
+        [value]="newTaskTitle()"
+        (input)="newTaskTitle.set($any($event.target).value)"
         (keydown.enter)="onAddTask()"
         class="add-input"
       />
-      <button type="button" class="btn-add" (click)="onAddTask()" [disabled]="!newTaskTitle.trim()">
+      <button
+        type="button"
+        class="btn-add"
+        (click)="onAddTask()"
+        [disabled]="!newTaskTitle().trim()"
+      >
         Add
       </button>
     </div>
 
-    @if (isLoading) {
+    @if (isLoading()) {
       <p class="placeholder-text">Loading...</p>
     } @else {
       <ul class="task-list">
-        @for (task of tasks; track task.id) {
+        @for (task of tasks(); track task.id) {
           <li class="task-row">
             <app-task-item [task]="task" (deleteTask)="onDeleteTask($event)"></app-task-item>
           </li>

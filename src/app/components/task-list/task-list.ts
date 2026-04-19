@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
@@ -11,25 +11,21 @@ import { TaskItem } from '../task-item/task-item';
   styleUrl: './task-list.scss',
 })
 export class TaskList implements OnInit {
-  tasks: Task[] = [];
-  isLoading = true;
-  newTaskTitle: string = '';
+  tasks = signal<Task[]>([]);
+  isLoading = signal(true);
+  newTaskTitle = signal('');
+  private nextLocalId = -1;
 
-  constructor(
-    private readonly taskService: TaskService,
-    private readonly cdr: ChangeDetectorRef,
-  ) {}
+  constructor(private readonly taskService: TaskService) {}
 
   ngOnInit(): void {
     this.taskService.getTasks().subscribe({
       next: (tasks) => {
-        this.tasks = tasks;
-        this.isLoading = false;
-        this.cdr.detectChanges();
+        this.tasks.set(tasks);
+        this.isLoading.set(false);
       },
       error: () => {
-        this.isLoading = false;
-        this.cdr.detectChanges();
+        this.isLoading.set(false);
       },
     });
   }
@@ -37,8 +33,7 @@ export class TaskList implements OnInit {
   onDeleteTask(taskId: number): void {
     this.taskService.deleteTask(taskId).subscribe({
       next: () => {
-        this.tasks = this.tasks.filter((task) => task.id !== taskId);
-        this.cdr.detectChanges();
+        this.tasks.update((tasks) => tasks.filter((task) => task.id !== taskId));
       },
       error: (error) => {
         console.error('Error deleting task:', error);
@@ -47,24 +42,23 @@ export class TaskList implements OnInit {
   }
 
   onAddTask(): void {
-    const title = this.newTaskTitle.trim();
+    const title = this.newTaskTitle().trim();
 
     if (!title) {
       return;
     }
 
     this.taskService.addTask(title).subscribe({
-      next: (createdTask) => {
+      next: () => {
         const newTask: Task = {
           userId: 1,
-          id: createdTask.id,
+          id: this.nextLocalId--,
           title,
           completed: false,
         };
 
-        this.tasks = [newTask, ...this.tasks];
-        this.newTaskTitle = '';
-        this.cdr.detectChanges();
+        this.tasks.update((tasks) => [newTask, ...tasks]);
+        this.newTaskTitle.set('');
       },
       error: (error) => {
         console.error('Error adding task:', error);
