@@ -1,9 +1,37 @@
 header {
   display: flex;
-  padding-inline: 16px;
-  padding-block: 8px;
-  background-color: #333;
-  color: white;
   align-items: center;
   justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+/* brand and simple actions helper */
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* subtle action button styles (kept minimal) */
+.actions .btn {
+  padding: 0.32rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.actions .btn:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.12);
 }
